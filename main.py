@@ -120,6 +120,8 @@ def read_config(file) -> Config:
             for l in f:
                 if l.startswith("distribution_version: "):
                     v = l.split(':')[1].strip(' "\n')
+                    if len(v.split('.')) > 3:
+                        v = '.'.join(v.split('.')[:3])
         if v is None or (rid := guess_rime_inst_dir(v)) is None:
             raise RimeSyncConfigError("no valid rime_inst_dir found")
 
